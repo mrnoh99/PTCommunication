@@ -1,0 +1,36 @@
+name: PTComm
+options:
+  bundleIdPrefix: com.ajoupsychiatry
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.2"
+  createIntermediateGroups: true
+packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift
+    from: 2.5.0
+targets:
+  PTComm:
+    type: application
+    platform: iOS
+    sources:
+      - PTComm
+    dependencies:
+      - package: Supabase
+        product: Supabase
+    info:
+      path: PTComm/Info.plist
+      properties:
+        CFBundleDisplayName: 아주 클리닉
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        NSHumanReadableCopyright: "© 2025 아주대학교병원 정신건강의학과"
+        UILaunchStoryboardName: LaunchScreen
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSUserNotificationsUsageDescription: 예약 알림 및 복약 알림을 위해 사용됩니다.
+    entitlements:
+      path: PTComm/PTComm.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        aps-environment: development
