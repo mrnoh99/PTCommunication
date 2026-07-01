@@ -12,6 +12,11 @@ struct MainTabView: View {
                 .tabItem { Label("예약", systemImage: "calendar") }
                 .tag(PTViewModel.Tab.appointments)
 
+            ScaleSurveyView()
+                .tabItem { Label("설문", systemImage: "square.and.pencil") }
+                .badge(vm.pendingScales.count)
+                .tag(PTViewModel.Tab.scales)
+
             MessagingView()
                 .tabItem { Label("문의", systemImage: "message") }
                 .tag(PTViewModel.Tab.messages)
